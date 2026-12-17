@@ -1,0 +1,20 @@
+class Solution {
+  public:
+    bool areRotations(string &s1, string &s2) {
+        // code here
+        
+        if(s1.size()!=s2.size()){
+            return false;
+        }
+        if(s1==s2){
+            return true;
+        }
+        
+        string s = s2 + s2;
+        if(s.find(s1) != string::npos){
+            return true;
+        }
+        
+        return false;
+    }
+};
