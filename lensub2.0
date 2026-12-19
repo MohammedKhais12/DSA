@@ -1,0 +1,47 @@
+class Solution {
+public:
+    int longestGoodSubsequence(vector<int>& nums) {
+
+        int n = nums.size();
+        if(n == 0) return 0;
+
+        int minVal = *min_element(nums.begin(), nums.end());
+        int maxVal = *max_element(nums.begin(), nums.end());
+
+        int D = maxVal - minVal;
+
+        // Precompute prime numbers
+        vector<bool> prime(D + 1, true);
+
+        prime[0] = false;
+        if(D >= 1) prime[1] = false;
+
+        for(int i = 2; i * i <= D; i++) {
+            if(prime[i]) {
+                for(int j = i * i; j <= D; j += i) {
+                    prime[j] = false;
+                }
+            }
+        }
+
+        // DP
+        vector<int> dp(n, 1);
+        int maxi = 1;
+
+        for(int i = 0; i < n; i++) {
+
+            for(int j = 0; j < i; j++) {
+
+                int diff = abs(nums[i] - nums[j]);
+
+                if(prime[diff]) {
+                    dp[i] = max(dp[i], dp[j] + 1);
+                }
+            }
+
+            maxi = max(maxi, dp[i]);
+        }
+
+        return maxi;
+    }
+};
